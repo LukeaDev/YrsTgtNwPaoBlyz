@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unlocked</title>
+<style>
+body{margin:0;height:100vh;display:flex;justify-content:center;align-items:center;font-family:-apple-system;overflow:hidden;position:relative;color:black;}
+.bg-overlay{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;
+background:url('https://i.pinimg.com/736x/d2/8b/04/d28b0457b57f699b1489d4ee60d7331c.jpg') no-repeat center/cover;
+background-color:#ffd6e8;filter:blur(5px);transition:filter 1s,background-image 1s;}
+.lock{backdrop-filter:blur(20px);background:rgba(255,255,255,0.15);padding:50px;border-radius:30px;text-align:center;
+box-shadow:0 25px 60px rgba(0,0,0,0.35);}
+.time{font-size:60px;font-weight:200;margin-bottom:10px;}
+.date{opacity:0.8;margin-bottom:20px;}
+button{padding:14px 28px;border-radius:25px;border:none;background:rgba(255,255,255,0.8);cursor:pointer;font-size:16px;}
+.fade-in{animation:iosIn 0.6s ease;}
+.fade-out{animation:iosOut 0.6s ease forwards;}
+@keyframes iosIn{0%{opacity:0;transform:translateY(40px) scale(0.96);}100%{opacity:1;transform:translateY(0) scale(1);}}
+@keyframes iosOut{0%{opacity:1;}100%{opacity:0;transform:translateY(-40px) scale(1.1);}}
+</style>
+</head>
+<body class="fade-in">
+<div class="bg-overlay"></div>
+<div class="lock">
+<div class="time" id="time"></div>
+<div class="date" id="date"></div>
+<p>Swipe up to open 🤍</p>
+<button onclick="goNext()">Open</button>
+</div>
+
+<script>
+function updateTime(){
+  const now=new Date();
+  document.getElementById("time").innerText=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  document.getElementById("date").innerText=now.toDateString();
+}
+setInterval(updateTime,1000);
+updateTime();
+function goNext(){document.body.classList.add("fade-out");setTimeout(()=>window.location="chat.html",600);}
+</script>
+</body>
+</html>

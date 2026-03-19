@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Pao Pao 🤍</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;}
+body{height:100vh;display:flex;justify-content:center;align-items:center;overflow:hidden;position:relative;}
+.bg-overlay{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;
+  background:url('https://i.pinimg.com/736x/2e/06/35/2e0635c215f848463c290778e407ea07.jpg') no-repeat center/cover;
+  background-color:#ffd6e8;filter:blur(0px);transition:filter 1s, background-image 1s;}
+.glass{backdrop-filter:blur(20px);background:rgba(255,255,255,0.15);border-radius:25px;
+  padding:40px;width:320px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,0.2);}
+.input-box{display:flex;justify-content:space-between;margin:20px 0;}
+.input-box input{width:50px;height:60px;font-size:22px;text-align:center;border-radius:12px;border:none;}
+button{width:100%;padding:12px;border-radius:15px;border:none;cursor:pointer;background:rgba(255,255,255,0.7);font-size:16px;}
+button:hover{background:white;}
+.fade-out{animation:iosOut 0.6s forwards;}
+@keyframes iosOut{to{opacity:0;transform:scale(1.1) translateY(-40px);}}
+</style>
+</head>
+<body>
+<div class="bg-overlay"></div>
+
+<div class="glass">
+<h2>Enter Password</h2>
+<div class="input-box">
+<input id="d1" maxlength="1">
+<input id="d2" maxlength="1">
+<input id="d3" maxlength="1">
+<input id="d4" maxlength="1">
+</div>
+<button onclick="checkPass()">Unlock</button>
+<p style="margin-top:10px;color:white;font-size:12px;">Secret Website</p>
+</div>
+
+<script>
+function checkPass(){
+  let pass = d1.value+d2.value+d3.value+d4.value;
+  if(pass==="0723"){
+    document.body.classList.add("fade-out");
+    setTimeout(()=>window.location="next.html",600);
+  } else alert("Wrong password 😢");
+}
+document.querySelectorAll("input").forEach((el,i,arr)=>{el.oninput=()=>{if(el.value && i<3) arr[i+1].focus();}});
+</script>
+</body>
+</html>

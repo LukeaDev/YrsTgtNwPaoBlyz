@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Messages 🤍</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,"SF Pro Text",sans-serif;}
+body{height:100vh;display:flex;justify-content:center;align-items:center;overflow:hidden;position:relative;}
+.bg-overlay{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;
+background:url('https://i.pinimg.com/736x/90/f3/e7/90f3e74fdfc49bd0680262d2542fd5d1.jpg') no-repeat center/cover;
+background-color:#ffd6e8;filter:blur(8px);transition:filter 0.3s,background-image 0.5s;}
+.phone{width:375px;height:700px;background:#f2f2f7;border-radius:40px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.3);display:flex;flex-direction:column;}
+.header{padding:15px;text-align:center;font-weight:600;background:#f9f9f9;border-bottom:1px solid #ddd;}
+.chat{flex:1;padding:15px;overflow-y:auto;display:flex;flex-direction:column;}
+.bubble{max-width:75%;padding:12px 16px;margin:6px 0;border-radius:20px;font-size:14px;line-height:1.5;word-wrap:break-word;}
+.them{background:white;color:black;align-self:flex-start;border-bottom-left-radius:5px;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+.me{background:#0a84ff;color:white;align-self:flex-end;border-bottom-right-radius:5px;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+.footer{padding:12px;background:#f9f9f9;border-top:1px solid #ddd;text-align:center;}
+button{padding:10px 20px;border-radius:20px;border:none;background:#0a84ff;color:white;font-size:14px;cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="bg-overlay"></div>
+<div class="phone">
+<div class="header">Pao Pao 💘</div>
+<div class="chat">
+<div class="bubble them">hiii</div>
+<div class="bubble me">hiiii</div>
+<div class="bubble them">what is this 😭</div>
+<div class="bubble me">I Love You</div>
+<div class="bubble me">Happy 2 years, Pao Pao 🤍</div>
+<div class="bubble me">March 20, 2024. I still think about how everything started on that day. It felt simple at first. Just conversations, getting to know each other, learning little things one by one.</div>
+<div class="bubble me">I didn't realize back then that it would turn into something this deep. Now it has been two years of us, and that thought alone still feels unreal.</div>
+<div class="bubble me">I keep remembering the small things the most. The late night talkies that stretched longer than we planned. The random updates about your day that I would always wait for.</div>
+<div class="bubble me">The moments where we didn't even need a big topic, but we stayed anyway hehe because being there with each other already felt enough.</div>
+<div class="bubble me">What makes this so real to me is that we didn't just stay when things were easy. We stayed when things got confusing and frustrating, when we were both tired, when we did not fully understand each other.</div>
+<div class="bubble me">There were moments where everything felt heavy, but we didn't let go. We kept choosing to stay, and that means more than anything perfect ever could.</div>
+<div class="bubble me">I have seen so many sides of you. The way you laugh when something actually makes you happy. The way you get quiet when something is on your mind.</div>
+<div class="bubble me">The times you are strong, and the times you are not. All of it made me care about you more, not less.</div>
+<div class="bubble me">Somewhere along the way, you became part of my everyday life without me even noticing when it happened.</div>
+<div class="bubble me">You are in the way I check my phone, in the way I think about telling you the smallest details, in the way my day feels incomplete if I don't share it with you.</div>
+<div class="bubble me">These two years are not just time that passed. They are something we built. Every moment we chose to stay added to it.</div>
+<div class="bubble me">I don't just love the idea of us. I love you. In the simplest and most honest way.</div>
+<div class="bubble me">Thank you for these two years, Paopao. Thank you for staying.</div>
+<div class="bubble me">Two years later, and you are still my favorite person.</div>
+<div class="bubble me">Happy anniversary 💘</div>
+<div class="bubble ">I love you.</div>
+<div class="bubble me">I love you as well.</div>
+</div>
+<div class="footer"><button onclick="nextPage()">Next</button></div>
+</div>
+
+<script>
+function nextPage(){document.body.classList.add("fade-out");setTimeout(()=>window.location="gallery.html",600);}
+
+// Change background dynamically
+const bg=document.querySelector('.bg-overlay');
+function setBG(link){bg.style.backgroundImage=`url(${link})`;}
+function setBlur(px){bg.style.filter=`blur(${px}px)`;}
+</script>
+</body>
+</html>
